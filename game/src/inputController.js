@@ -74,6 +74,9 @@ export class InputController {
     if (code === 'Escape') {
       this.handlers.onEscape?.();
     }
+    if (code === 'Digit1') this.handlers.onEncounterKey?.(0);
+    if (code === 'Digit2') this.handlers.onEncounterKey?.(1);
+    if (code === 'Digit3') this.handlers.onEncounterKey?.(2);
     if (code === 'Equal' || code === 'NumpadAdd') {
       this.handlers.onZoomDelta?.(0.12);
     }
@@ -135,7 +138,7 @@ export class InputController {
     const rect = this.chartCanvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    this.handlers.onChartCanvasClick?.(x, y);
+    this.handlers.onChartCanvasClick?.(x, y, e.shiftKey);
   }
 
   updateWorldMouse(camera, width, height) {

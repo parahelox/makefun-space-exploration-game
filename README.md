@@ -8,10 +8,10 @@ An original, 100%-offline HTML5 Canvas space exploration game with Newtonian orb
 
 ## Features
 
-- **Newtonian Orbital Flight & Slingshots**: Fly *MSV Calyx-3* with real momentum, drift ribbon trails, RCS verniers, gravity wells, star-corona & gas-giant fuel scooping, and planetary magnetic shadow cones that shield your hull from sweeping solar flare waves.
-- **A Scan That Answers**: Emit expanding spectrometer pulses (`SPACE`) that bounce directional echo arcs off distant worlds and fracture crystal asteroids; lock harmonic orbital beams onto planets to archive discoveries and triangulate hidden outer-rim singularities.
-- **Playable Planetary Surface Rover**: Drop down onto charted ocean, volcanic, crystalline, and cryo-ice worlds (`E`), drive an articulated 6-wheel rover over procedural biome terrain, vault geysers with jump jets, and core-drill ancient relics.
-- **Strategic Route Planning & Upgrades**: Open the Tactical Star Chart (`TAB`) to visualize your Fuel Range Envelope and route fuel costs, then spend archived Data and refined Ore in the Engineering Bay (`U`) to upgrade drives, fuel tanks, sensors, scoops, shields, and rover rigs.
+- **Newtonian Orbital Flight & Live Slingshot Predictor**: Fly the porcelain-and-brass *MSV Calyx-3* cutter across painterly procedural nebula sectors with real momentum, drift ribbon trails, live gravity-well trajectory prediction (`SKIM TRAJECTORY` / `SLINGSHOT +ΔV`), star-corona & gas-giant fuel scooping, and planetary magnetic shadow cones sheltering against sweeping solar flare waves.
+- **A Scan That Answers & Branching Encounters**: Emit expanding spectrometer pulses (`SPACE`) that bounce double echo arcs off distant worlds and fracture crystal asteroids; lock harmonic orbital beams onto planets to archive discoveries, answer timed SOS distress probes, triangulate hidden outer-rim singularities, and make branching risk-reward encounter decisions (`1`–`3`).
+- **Playable Planetary Surface Rover**: Drop down beneath alien auroras onto ocean, volcanic, crystalline, and cryo-ice horizons (`E`), drive an articulated 6-wheel rocker-bogie rover past ancient astrolabe ruins and beveled crystal clusters, vault erupting geysers with jump jets, and core-drill relics with a twin-helix plasma beam.
+- **Celestial Astrolabe Orrery & Upgrades**: Open the engraved brass Star Chart (`TAB`) displaying real textured miniature planets, dual Safe-Return & One-Way fuel envelopes, `Shift+Click` multi-hop route chains, and sector expedition contracts; spend archived Data and refined Ore in the Engineering Bay (`U`) across 6 upgradeable subsystems.
 
 ## Run it
 

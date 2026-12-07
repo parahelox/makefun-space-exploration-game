@@ -3,51 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vela Drift — Charting the Quiet Reach</title>
+  <title>Vela Drift — Celestial Astrolabe Space Explorer</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <canvas id="viewport" aria-label="Vela Drift space exploration viewport"></canvas>
   <p id="screen-reader-status" role="status" aria-live="polite"></p>
 
-  <!-- Title Screen -->
   <section id="title-overlay">
-    <div class="title-panel">
-      <div class="title-eyebrow">DEEP FRONTIER CARTOGRAPHY · MSV CALYX-3</div>
+    <div class="title-panel brass-frame">
+      <div class="title-eyebrow">CELESTIAL ASTROLABE SURVEY · MSV CALYX-3</div>
       <h1>VELA DRIFT</h1>
-      <p class="title-sub">
-        Chart three uncharted star sectors with Newtonian orbital thrust, pulse-echo spectrometry,
-        corona fuel scooping, and playable planetary surface rover drops.
-      </p>
+      <p class="title-sub">Chart three frontier star sectors with live gravity-slingshot trajectories, pulse-echo spectrometry, branching anomaly choices, and playable planetary surface rover drops.</p>
       <div class="title-pillars">
-        <div class="pillar-box">
-          <strong>FUEL &amp; FLARE CLOCK</strong>
-          <span>Slingshot gravity wells, scoop star coronas, and shelter in planet shadows before solar flares sweep the sector.</span>
-        </div>
-        <div class="pillar-box">
-          <strong>SCAN THAT ANSWERS</strong>
-          <span>Emit sonar pulses to receive directional echoes, lock orbital scans, and triangulate hidden outer singularities.</span>
-        </div>
-        <div class="pillar-box">
-          <strong>ROVER &amp; UPGRADES</strong>
-          <span>Land your 6-wheel rover on alien worlds, drill ancient relics, and fabricate deeper drive &amp; sensor tiers.</span>
-        </div>
+        <div class="pillar-box"><strong>FUEL &amp; SLINGSHOTS</strong><span>Dual safe-return &amp; max range rings, corona fuel scooping, and planet shadow shelters against solar flares.</span></div>
+        <div class="pillar-box"><strong>SCAN &amp; DECISIONS</strong><span>Pulse-echo arcs locate worlds &amp; SOS probes; derelict encounters branch your next expedition move.</span></div>
+        <div class="pillar-box"><strong>ROVER &amp; ORRERY</strong><span>Land your 6-wheel rover beneath alien auroras, core-drill relics, and plan multi-hop astrolabe routes.</span></div>
       </div>
       <button id="btn-launch" class="btn-primary">LAUNCH EXPEDITION</button>
-      <div class="title-controls">
-        WASD / ARROWS Thrust &amp; Steer · SHIFT Boost · SPACE Scan Pulse &amp; Lock · E Dock / Rover Drop · TAB Star Chart · U Upgrades
-      </div>
+      <div class="title-controls">WASD Thrust · SHIFT Boost · SPACE Scan Pulse &amp; Lock · E Dock / Rover · TAB Astrolabe Chart · U Upgrades · 1-3 Choices</div>
     </div>
   </section>
 
-  <!-- Diegetic Cockpit HUD -->
   <div id="hud" class="hidden">
-    <!-- Top-Left Ship / Rover Telemetry -->
-    <aside id="telemetry-panel" class="hud-panel">
-      <div class="ship-tag">
-        <span>MSV CALYX-3</span>
-        <span>SURVEY CUTTER</span>
-      </div>
+    <aside id="telemetry-panel" class="hud-panel brass-frame">
+      <div class="ship-tag"><span>MSV CALYX-3</span><span>ASTROLABE CUTTER</span></div>
       <div class="gauge-row">
         <div class="gauge-meta"><span id="fuel-label">PROPELLANT</span><strong id="fuel-value">100/100</strong></div>
         <div class="gauge-track"><div id="fuel-fill" class="gauge-fill" style="width:100%"></div></div>
@@ -57,85 +37,82 @@
         <div class="gauge-track"><div id="hull-fill" class="gauge-fill" style="width:100%"></div></div>
       </div>
       <div class="gauge-row">
-        <div class="gauge-meta"><span>THERMAL LOAD</span><strong id="heat-value">0%</strong></div>
+        <div class="gauge-meta"><span>THERMAL</span><strong id="heat-value">0%</strong></div>
         <div class="gauge-track"><div id="heat-fill" class="gauge-fill" style="width:0%"></div></div>
       </div>
       <div class="resource-strip">
         <div class="res-cell"><span>DATA</span><strong id="data-value" class="cyan">25</strong></div>
         <div class="res-cell"><span>ORE</span><strong id="ore-value" class="amber">12</strong></div>
       </div>
+      <div id="contract-chip" class="contract-chip"></div>
     </aside>
 
-    <!-- Top-Center Sector Ribbon & Solar Cycle Clock -->
-    <header id="sector-ribbon" class="hud-panel">
+    <header id="sector-ribbon" class="hud-panel brass-frame">
       <div class="ribbon-top">
         <span id="sector-code">SECTOR I</span>
         <span id="sector-name">THE OCHRE MERIDIAN</span>
-        <span id="charted-count" class="ribbon-pill">0/9 SITES CHARTED</span>
-        <span id="gate-keys-badge" class="ribbon-pill">GATE KEYS 0/2</span>
+        <span id="charted-count" class="ribbon-pill">0/9 CHARTED</span>
+        <span id="gate-keys-badge" class="ribbon-pill">KEYS 0/2</span>
       </div>
       <div id="waypoint-label" class="ribbon-mid">PLOTTING COURSE...</div>
       <div class="ribbon-cycle">
-        <span id="cycle-badge"><strong id="cycle-clock">FLARE IN 1:50</strong></span>
+        <span id="cycle-badge"><strong id="cycle-clock">CYCLE 1 · FLARE 1:50</strong></span>
         <span id="shelter-badge" class="shelter-pill">OPEN SPACE</span>
       </div>
     </header>
 
-    <!-- Surface Mode Banner -->
-    <div id="surface-bar" class="hud-panel hidden">
-      <span id="surface-planet-name">SURFACE EXPEDITION</span>
+    <div id="surface-bar" class="hud-panel brass-frame hidden">
+      <span id="surface-planet-name">SURFACE</span>
       <span id="surface-status">DRIVE TO SIGNAL SPIKES</span>
-      <button id="btn-surface-launch" class="hud-btn accent">LAUNCH TO ORBIT [E]</button>
+      <button id="btn-surface-launch" class="hud-btn accent">ORBIT [E]</button>
     </div>
 
-    <!-- Discovery Toast -->
-    <div id="discovery-toast" class="hidden">
+    <div id="discovery-toast" class="brass-frame hidden">
       <div id="toast-category">DISCOVERY</div>
       <div id="toast-title">Specimen Archived</div>
       <div id="toast-effect">+40 DATA</div>
-      <div id="toast-summary">Field report logged to the Atlas.</div>
+      <div id="toast-summary"></div>
     </div>
 
-    <!-- Top-Right Expedition Discovery Log -->
-    <aside id="log-panel" class="hud-panel">
-      <div class="log-header">
-        <span>EXPEDITION LOG</span>
-        <span id="log-count">0 LOGGED</span>
-      </div>
+    <div id="encounter-card" class="brass-frame hidden">
+      <div id="encounter-badge">ENCOUNTER</div>
+      <div id="encounter-title">Relic Core</div>
+      <p id="encounter-prompt"></p>
+      <div id="encounter-options"></div>
+    </div>
+
+    <aside id="log-panel" class="hud-panel brass-frame">
+      <div class="log-header"><span>EXPEDITION LOG</span><span id="log-count">0 LOGGED</span></div>
       <div class="osc-box">
-        <canvas id="osc-canvas" width="236" height="32"></canvas>
+        <canvas id="osc-canvas" width="248" height="32"></canvas>
         <div id="scanner-readout">SCANNER STANDBY</div>
       </div>
       <div id="log-list"></div>
     </aside>
 
-    <!-- Bottom-Left Tactical Radar -->
-    <div id="radar-panel" class="hud-panel">
-      <canvas id="radar-canvas" width="154" height="154"></canvas>
-      <div class="radar-caption">SECTOR RADAR · FUEL RING</div>
+    <div id="radar-panel" class="hud-panel brass-frame">
+      <canvas id="radar-canvas" width="160" height="160"></canvas>
+      <div class="radar-caption"><span class="emerald">●</span> RETURN · <span class="amber">●</span> MAX FUEL</div>
     </div>
 
-    <!-- Contextual Prompt -->
     <div id="context-prompt" class="hidden"></div>
 
-    <!-- Bottom Action Bar -->
-    <nav id="action-bar" class="hud-panel">
-      <button id="btn-scan" class="hud-btn">SCAN PULSE [SPACE]</button>
+    <nav id="action-bar" class="hud-panel brass-frame">
+      <button id="btn-scan" class="hud-btn">SCAN [SPACE]</button>
       <button id="btn-interact" class="hud-btn accent">LAND / DOCK [E]</button>
-      <button id="btn-chart" class="hud-btn">STAR CHART [TAB]</button>
+      <button id="btn-chart" class="hud-btn">ASTROLABE [TAB]</button>
       <button id="btn-upgrades" class="hud-btn">UPGRADES [U]</button>
       <button id="btn-mute" class="hud-btn">AUDIO ON [M]</button>
     </nav>
   </div>
 
-  <!-- Interactive Tactical Star Chart Modal -->
   <section id="chart-overlay" class="hidden">
-    <div class="chart-frame">
+    <div class="chart-frame brass-frame">
       <div class="modal-header">
-        <h2>TACTICAL STAR CHART &amp; ROUTE PLANNER</h2>
+        <h2>CELESTIAL ASTROLABE · MULTI-HOP ROUTE PLANNER</h2>
         <div class="modal-actions">
-          <button id="btn-open-upgrades-from-chart" class="hud-btn accent">ENGINEERING BAY [U]</button>
-          <button id="btn-close-chart" class="hud-btn">RETURN TO HELM [TAB]</button>
+          <button id="btn-open-upgrades-from-chart" class="hud-btn accent">UPGRADES [U]</button>
+          <button id="btn-close-chart" class="hud-btn">RETURN [TAB]</button>
         </div>
       </div>
       <div class="chart-body">
@@ -145,24 +122,20 @@
     </div>
   </section>
 
-  <!-- Engineering Fabrication Bay Modal -->
   <section id="upgrade-overlay" class="hidden">
-    <div class="upgrade-frame">
+    <div class="upgrade-frame brass-frame">
       <div class="modal-header">
         <h2>MSV CALYX-3 · ENGINEERING FABRICATION BAY</h2>
-        <div class="modal-actions">
-          <button id="btn-close-upgrades" class="hud-btn">RETURN TO HELM [ESC]</button>
-        </div>
+        <div class="modal-actions"><button id="btn-close-upgrades" class="hud-btn">RETURN [ESC]</button></div>
       </div>
       <div id="upgrade-resources"></div>
       <div id="upgrade-grid"></div>
     </div>
   </section>
 
-  <!-- Victory / Stranded Screen -->
   <section id="end-overlay" class="hidden">
-    <div class="end-panel">
-      <div class="title-eyebrow">EXPEDITION SUMMARY</div>
+    <div class="end-panel brass-frame">
+      <div class="title-eyebrow">EXPEDITION COMPLETE</div>
       <h2 id="end-title">THE QUIET REACH CHARTED</h2>
       <p id="end-subtitle" class="title-sub"></p>
       <div id="end-stats"></div>

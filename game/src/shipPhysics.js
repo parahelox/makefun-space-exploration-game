@@ -28,9 +28,17 @@ export function createShip(spawnX, spawnY) {
     trail: [],
     particles: [],
     lootShards: [],
+    floaters: [],
+    hasSkimmed: false,
     shake: 0,
     distanceFlown: 0,
   };
+}
+
+export function spawnFloater(ship, x, y, text, color = '#ffe29a') {
+  if (!ship.floaters) ship.floaters = [];
+  if (ship.floaters.length > 18) ship.floaters.shift();
+  ship.floaters.push({ x, y, text, color, life: 2.2, maxLife: 2.2 });
 }
 
 export function isPointInPlanetShadow(px, py, sector) {
@@ -253,6 +261,7 @@ export function stepShipPhysics(state, input, dt, audio) {
       ship.fuel = Math.min(specs.maxFuel, ship.fuel + specs.scoopRate * 0.72 * dt);
       ship.heat = Math.min(specs.maxHeat, ship.heat + specs.coronaHeatRate * 0.25 * dt);
       ship.scoopingSource = `${body.name} Upper Band`;
+      ship.hasSkimmed = true;
     }
 
     // Waystation docking auto-refuel & hull repair
@@ -327,6 +336,9 @@ export function stepShipPhysics(state, input, dt, audio) {
       state.resources.ore += shard.ore;
       if (shard.fuel > 0) {
         ship.fuel = Math.min(specs.maxFuel, ship.fuel + shard.fuel);
+        spawnFloater(ship, ship.x, ship.y - 26, `+${shard.ore} ORE · +${shard.fuel} FUEL`, '#ffe29a');
+      } else {
+        spawnFloater(ship, ship.x, ship.y - 26, `+${shard.ore} ORE`, '#7cf7ff');
       }
       if (audio) audio.playPickup();
       ship.lootShards.splice(i, 1);
@@ -392,7 +404,7 @@ export function stepShipPhysics(state, input, dt, audio) {
     if (ship.trail[i].alpha <= 0) ship.trail.splice(i, 1);
   }
 
-  // Step particles
+  // Step particles & floating world-space telemetry popups
   for (let i = ship.particles.length - 1; i >= 0; i--) {
     const p = ship.particles[i];
     p.x += p.vx * dt;
@@ -401,6 +413,14 @@ export function stepShipPhysics(state, input, dt, audio) {
     p.vy *= 0.96;
     p.life -= dt;
     if (p.life <= 0) ship.particles.splice(i, 1);
+  }
+  if (ship.floaters) {
+    for (let i = ship.floaters.length - 1; i >= 0; i--) {
+      const f = ship.floaters[i];
+      f.y -= 20 * dt;
+      f.life -= dt;
+      if (f.life <= 0) ship.floaters.splice(i, 1);
+    }
   }
 
   if (audio) {

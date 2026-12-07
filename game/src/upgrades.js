@@ -85,16 +85,21 @@ export function purchaseUpgrade(state, upgradeId) {
 }
 
 export function estimateFuelRange(ship, specs) {
-  // Approximate strategic cruise envelope (accounting for drift & deceleration burn)
+  // Approximate strategic one-way cruise envelope (accounting for drift & deceleration burn)
   const cruiseSpeed = 240 * (specs.thrustAccel / SHIP_BASE.thrustAccel);
   const effectiveBurn = specs.fuelBurnPerSec * 0.42;
   const burnSeconds = ship.fuel / Math.max(0.5, effectiveBurn);
   return Math.min(3400, burnSeconds * cruiseSpeed * 0.68);
 }
 
-export function estimateRouteFuelCost(ship, target, specs) {
-  const dx = target.x - ship.x;
-  const dy = target.y - ship.y;
+export function estimateSafeReturnRange(ship, specs) {
+  // Conservative round-trip envelope reserving 15% maneuvering margin
+  return estimateFuelRange(ship, specs) * 0.44;
+}
+
+export function estimateRouteFuelCost(origin, target, specs) {
+  const dx = target.x - origin.x;
+  const dy = target.y - origin.y;
   const dist = Math.hypot(dx, dy);
   const rangePerUnitFuel = estimateFuelRange({ fuel: 1 }, specs);
   return Math.max(1, Math.round(dist / Math.max(1, rangePerUnitFuel)));
